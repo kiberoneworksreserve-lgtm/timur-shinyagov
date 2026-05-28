@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Тимур и его команда поддержки</title>
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+            color: #1c1e21;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 64px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #f9fcff 0%, #f0f7fe 100%);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 122, 255, 0.08);
+            backdrop-filter: blur(2px);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: -0.2px;
+            color: #0077ed;
+            margin-bottom: 20px;
+            border: 0.5px solid rgba(0, 122, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1f2a44, #2c3e6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 16px;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: #4a5b6e;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #1c2a44;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #5e6f8d;
+            font-size: 1.1rem;
+            margin-bottom: 48px;
+            font-weight: 400;
+        }
+
+        /* Card styles */
+        .star-card {
+            background: #ffffff;
+            border-radius: 42px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef2fc;
+            padding: 48px 40px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 48px;
+            transition: all 0.2s ease;
+        }
+
+        .photo-frame {
+            width: 160px;
+            height: 160px;
+            border-radius: 80px;
+            overflow: hidden;
+            background: linear-gradient(145deg, #eef6ff, #e1eaf5);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .child-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-placeholder {
+            font-size: 3.5rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            background: #eef2fa;
+            color: #6f8fbb;
+        }
+
+        .child-info {
+            text-align: left;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .child-name {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(115deg, #1f2e4a, #2c4875);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .child-age {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #3e5a7c;
+            margin-bottom: 12px;
+            display: inline-block;
+            background: #f0f5fb;
+            padding: 4px 14px;
+            border-radius: 40px;
+        }
+
+        .dream-block {
+            margin-top: 16px;
+            background: #fafdff;
+            padding: 16px 24px;
+            border-radius: 32px;
+            border-left: 4px solid #0077ed;
+        }
+
+        .dream-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: #0077ed;
+            margin-bottom: 8px;
+        }
+
+        .dream-text {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #14273e;
+            word-break: break-word;
+        }
+
+        .dream-sub {
+            font-size: 0.9rem;
+            color: #5c6f8c;
+            margin-top: 8px;
+        }
+
+        /* Parents grid */
+        .parents-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: center;
+            margin-top: 24px;
+        }
+
+        .parent-card {
+            flex: 1;
+            min-width: 260px;
+            background: #ffffff;
+            border-radius: 36px;
+            padding: 36px 28px;
+            text-align: center;
+            transition: all 0.25s ease;
+            border: 1px solid #edf2f9;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.02);
+        }
+
+        .parent-card:hover {
+            transform: translateY(-4px);
+            border-color: #dae6f5;
+            box-shadow: 0 24px 36px -12px rgba(0, 100, 200, 0.08);
+        }
+
+        .parent-icon {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            background: #f1f7fe;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .parent-role {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: #0077ed;
+            margin-bottom: 12px;
+        }
+
+        .parent-name {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #1f2f44;
+            margin-bottom: 8px;
+        }
+
+        .superpower {
+            margin-top: 20px;
+            background: #f6faff;
+            padding: 12px 16px;
+            border-radius: 48px;
+            display: inline-block;
+            width: auto;
+        }
+
+        .superpower-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #2c6e9e;
+            text-transform: uppercase;
+        }
+
+        .superpower-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1f3b5c;
+            letter-spacing: -0.2px;
+        }
+
+        /* Cats section - new */
+        .cats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: center;
+            margin-top: 24px;
+        }
+
+        .cat-card {
+            flex: 1;
+            min-width: 240px;
+            background: #ffffff;
+            border-radius: 36px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.25s ease;
+            border: 1px solid #edf2f9;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.02);
+        }
+
+        .cat-card:hover {
+            transform: translateY(-4px);
+            border-color: #dae6f5;
+        }
+
+        .cat-avatar {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+            background: #fdf6e8;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cat-name {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1f2f44;
+            margin-bottom: 8px;
+        }
+
+        .cat-breed {
+            font-size: 0.9rem;
+            color: #0077ed;
+            font-weight: 500;
+            background: #eef4fc;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            margin-top: 8px;
+        }
+
+        .cat-description {
+            margin-top: 16px;
+            color: #5a6e8a;
+            font-size: 0.9rem;
+        }
+
+        .team-message {
+            background: #f7fafd;
+            border-radius: 48px;
+            padding: 48px 32px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .team-quote {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #1f334b;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .team-quote span {
+            background: #eef4fc;
+            padding: 0 6px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 48px 0 56px;
+            color: #6f7d98;
+            font-size: 0.85rem;
+            border-top: 1px solid #eef2f8;
+            background: #ffffff;
+        }
+
+        @media (max-width: 780px) {
+            .container {
+                padding: 0 24px;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+            .hero-description {
+                font-size: 1.1rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+            .dream-text {
+                font-size: 1.3rem;
+            }
+            .child-name {
+                font-size: 2rem;
+            }
+            .star-card {
+                padding: 32px 24px;
+                gap: 24px;
+                text-align: center;
+            }
+            .child-info {
+                text-align: center;
+            }
+            .dream-block {
+                text-align: left;
+            }
+            .team-quote {
+                font-size: 1.15rem;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .photo-frame {
+                width: 120px;
+                height: 120px;
+            }
+            .dream-text {
+                font-size: 1.2rem;
+            }
+            .parent-name {
+                font-size: 1.5rem;
+            }
+            .cat-name {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <div class="container">
+            <div class="hero-badge">семейный дуэт + хвостики</div>
+            <h1>Тимур & Команда</h1>
+            <div class="hero-description">
+                Маленький блогер с большой мечтой,<br>супергерои рядом и два пушистых друга
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- Блок о ребёнке с ФОТО -->
+        <div class="section">
+            <div class="container">
+                <div class="star-card">
+                    <div class="photo-frame">
+                        <!-- Замените src="#" на путь к вашему фото, например src="timur.jpg" -->
+                        <img class="child-photo" src="#" alt="Фото Тимура" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=photo-placeholder>📸</div>';">
+                    </div>
+                    <div class="child-info">
+                        <div class="child-name">Тимур</div>
+                        <div class="child-age">7 лет · яркая личность</div>
+                        <div class="dream-block">
+                            <div class="dream-label">⭐ заветная мечта</div>
+                            <div class="dream-text">100 000 000 миленов подписчиков</div>
+                            <div class="dream-sub">миллионы улыбок, миллионы просмотров ✨</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Родители: папа и мама -->
+        <div class="section">
+            <div class="container">
+                <div class="section-title">Семейная лига супергероев</div>
+                <div class="section-sub">У каждого своя суперсила, которая делает дом и мечты реальностью</div>
+                
+                <div class="parents-grid">
+                    <!-- Папа Никита -->
+                    <div class="parent-card">
+                        <div class="parent-icon">🦸‍♂️</div>
+                        <div class="parent-role">папа · опора</div>
+                        <div class="parent-name">Никита</div>
+                        <div class="superpower">
+                            <div class="superpower-label">суперспособность</div>
+                            <div class="superpower-value">помогать</div>
+                        </div>
+                        <p style="margin-top: 24px; font-size: 0.9rem; color: #4c6582;">Плечом к плечу, всегда рядом, поддержка в каждом начинании</p>
+                    </div>
+                    
+                    <!-- Мама Катя -->
+                    <div class="parent-card">
+                        <div class="parent-icon">🧘‍♀️</div>
+                        <div class="parent-role">мама · гармония</div>
+                        <div class="parent-name">Катя</div>
+                        <div class="superpower">
+                            <div class="superpower-label">суперспособность</div>
+                            <div class="superpower-value">убираться дома</div>
+                        </div>
+                        <p style="margin-top: 24px; font-size: 0.9rem; color: #4c6582;">Создаёт уют, идеальный порядок и вдохновляющую атмосферу</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- НОВЫЙ БЛОК: ПУШИСТЫЕ ЧЛЕНЫ СЕМЬИ -->
+        <div class="section">
+            <div class="container">
+                <div class="section-title">Мурчащие помощники</div>
+                <div class="section-sub">Два друга, которые делают дом ещё теплее и добрее</div>
+                
+                <div class="cats-grid">
+                    <!-- Кот Китя -->
+                    <div class="cat-card">
+                        <div class="cat-avatar">🐾</div>
+                        <div class="cat-name">Китя</div>
+                        <div class="cat-breed">шотландский вислоухий кот</div>
+                        <div class="cat-description">Любит наблюдать за происходящим с высоты и мурчать в такт приключениям Тимура 🎬</div>
+                    </div>
+                    
+                    <!-- Кошка Эллис -->
+                    <div class="cat-card">
+                        <div class="cat-avatar">🌸</div>
+                        <div class="cat-name">Эллис</div>
+                        <div class="cat-breed">шотландская веслоухая кошка</div>
+                        <div class="cat-description">Грациозная хранительница уюта, обожает нежность и тихо поддерживает идеальный порядок вместе с мамой 🧘‍♀️</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Объединяющая цитата -->
+        <div class="section" style="padding-top: 0;">
+            <div class="container">
+                <div class="team-message">
+                    <div class="team-quote">
+                        «Когда папа <span>помогает</span>, мама создаёт <span>чистоту и уют</span>, 
+                        а рядом мурчат Китя и Эллис — мечта о <span>100 миллионах</span> становится ещё ближе 🌟🐱»
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Секция с мечтой -->
+        <div class="section" style="padding-top: 24px; padding-bottom: 72px;">
+            <div class="container">
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 32px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 0.85rem; font-weight: 500; color: #0077ed; letter-spacing: 1px; margin-bottom: 12px;">ПУТЬ К МЕЧТЕ</div>
+                        <div style="font-size: 2.2rem; font-weight: 600; color: #1e2f48;">100 000 000 подписчиков</div>
+                        <div style="height: 4px; width: 80px; background: #0077ed20; margin: 16px auto; border-radius: 4px;"></div>
+                        <div style="color: #5c6f8d; max-width: 520px;">Каждый день — новый контент, искренность, поддержка родных и мурчание любимых котиков.</div>
+                    </div>
+                    <div style="background: #f3f9ff; border-radius: 100px; padding: 12px 24px; display: inline-flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                        <div style="display: flex; align-items: baseline; gap: 6px;"><span style="font-size: 1.6rem; font-weight: 700; color:#1f3f6e;">✨</span> <span style="font-weight: 500;">помощь папы</span></div>
+                        <div style="display: flex; align-items: baseline; gap: 6px;"><span style="font-size: 1.6rem; font-weight: 700; color:#1f3f6e;">🏠</span> <span style="font-weight: 500;">уют мамы</span></div>
+                        <div style="display: flex; align-items: baseline; gap: 6px;"><span style="font-size: 1.6rem; font-weight: 700; color:#1f3f6e;">🐱</span> <span style="font-weight: 500;">Китя + Эллис</span></div>
+                        <div style="display: flex; align-items: baseline; gap: 6px;"><span style="font-size: 1.6rem; font-weight: 700; color:#0077ed;">🎯</span> <span style="font-weight: 500;">цель: 100M фанатов</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="margin-bottom: 16px;">✨ Тимур, 7 лет, и его суперкоманда: папа Никита, мама Катя, котики Китя и Эллис ✨</div>
+            <div>Мечта сбывается, когда веришь в себя, родные помогают, дома чистота и уют, а рядом мурчат два нежных шотландца</div>
+            <div style="margin-top: 24px; font-size: 0.75rem; opacity: 0.7;">#тимурмиллион #папапомогает #мамаубирается #китяиэллис</div>
+        </div>
+    </footer>
+
+</body>
+</html>
